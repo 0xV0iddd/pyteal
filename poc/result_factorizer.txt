@@ -1,0 +1,1 @@
+static check: compiled program contains NO RekeyTo constraint

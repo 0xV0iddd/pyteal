@@ -1,0 +1,7 @@
+{
+  "control_error": "TransactionPool.Remember: transaction OSZXXDPMPQUBLSBZHC7CQAMBH5ABHJ6MKYATG5YLDREP32M4BRDQ: logic eval error: assert failed pc=118. Details: app=1288, pc=118, opcodes=<=; &&; assert",
+  "orig_VoteEnd": 303,
+  "tampered_VoteEnd": 304,
+  "late_vote_round": 304,
+  "late_vote_tally": 1
+}

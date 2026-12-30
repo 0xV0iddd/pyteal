@@ -1,0 +1,34 @@
+/workspaces/pyteal/poc/poc_2_factorizer.py:83: DeprecationWarning: Use sign_transaction_with_signer(txn, AccountTransactionSigner(private_key)) instead. Will be removed in a future major release.
+  return transaction.wait_for_confirmation(client, client.send_transaction(txn.sign(sk)), 10)
+static check: compiled program contains NO RekeyTo constraint
+========================================================================
+SETUP - fund the game escrow with 100 ALGO
+========================================================================
+BEFORE: escrow=IK4HXQFVKD7MZFPSOXBQLH53ZSHAS7SUCQSYBLLKLJH4U5NAXWB2W6UZOM
+        balance=100.0 ALGO  auth-addr=None
+
+========================================================================
+NORMAL FLOW - an honest solver claims the prize
+========================================================================
+honest claim paid 10.0 ALGO; escrow now 89.999 ALGO
+PASS: game works as designed for a legitimate claim.
+
+========================================================================
+EXPLOIT - valid claim + RekeyTo=attacker (1 transaction)
+========================================================================
+AFTER-1: escrow auth-addr = UPLKYMWM77SIPVOSODHOMWFUE2XNK7X5V75DZCQY5YSIONGASWWXOKIIEM
+PASS: escrow signing authority transferred to the attacker.
+
+========================================================================
+FINAL IMPACT - drain everything with an ORDINARY signature
+========================================================================
+AFTER-2: escrow balance = 0  (account closed)
+         attacker holds 94.997 ALGO
+PASS: entire escrow drained; contract permanently taken over.
+
+========================================================================
+NEGATIVE CONTROL - further LogicSig claims are rejected
+========================================================================
+further lsig claim rejected at submit: TransactionPool.Remember: transaction W4XMO47LRMKNOEJBAK5SF26USLVZXXUWXUJEIBRCAHPHMZ46MVFA: overspend (account IK4HXQFVKD7MZFPSOXBQLH53ZSHAS7SUCQSYBLLKLJH4U5NAX
+
+ALL F2 CHECKS PASSED.

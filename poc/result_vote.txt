@@ -1,0 +1,28 @@
+========================================================================
+SCENARIO 0 - NORMAL FLOW: a clean election works
+========================================================================
+tallies: choiceA=2 choiceB=1  winner=choiceA
+PASS: normal election completes and a winner is declared.
+
+========================================================================
+SCENARIO A - ELECTION DoS via Sybil schema exhaustion
+========================================================================
+BEFORE attack: uint slots 4/24 (4 setup keys).
+one-vote-per-account enforced (2nd vote by same account rejected).
+AFTER 20 Sybil votes: uint slots 24/24 -> SCHEMA FULL
+honest vote 'choiceA' REJECTED: TransactionPool.Remember: transaction AJHLKDSQCV46RGWIM2PZONMG2IQPUSVZHD7Z7EYG37FKIPPZR5BQ: logic eval error: store integer count 25 exceeds schema integer count 24. Details: app=1012, pc=142, opcodes=intc_0 // 1; +; app_global_put
+control: vote for EXISTING key 'seed_00' still succeeds.
+AFTER closeout: 'choiceA' STILL rejected -> election bricked for the window.
+PASS: Scenario A end-to-end (normal flow -> exhaustion -> persistent DoS).
+
+========================================================================
+SCENARIO B1 - RESERVED-KEY TAMPER: extend the voting deadline
+========================================================================
+CONTROL : late vote at round 90 > original VoteEnd 89 -> REJECTED
+EXPLOIT : VoteEnd 97 -> 98; late vote at round 98 ACCEPTED (choiceA=1)
+PASS: deadline is attacker-controlled; a late vote flips reject->accept.
+
+========================================================================
+SCENARIO B2 - FORGED OVERLAP: atomic vote revision
+========================================================================
+BEFORE: RegEnd=103 VoteBegin=104 (no overlap: RegEnd < VoteBegin)
